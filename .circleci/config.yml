@@ -21,9 +21,36 @@ jobs:
             & .\tools\BuildMsi.ps1 -Exe dist\Boltagu.exe
       - store_artifacts:
           path: dist
+  # GitHub Actions 없이 CodeQL을 돌린다. 문제가 나오면 실패하고, 결과 파일은 아티팩트로 남긴다.
+  codeql:
+    docker:
+      - image: cimg/base:current
+    resource_class: large
+    steps:
+      - checkout
+      - run:
+          name: Download CodeQL
+          command: |
+            curl -sSfLo /tmp/codeql.tar.gz https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-linux64.tar.gz
+            echo "3305b7323394d5a0e31b1804bdb6869ecb79417d14b8a7d1ae66e5fdc347ff60  /tmp/codeql.tar.gz" | sha256sum -c
+            tar xzf /tmp/codeql.tar.gz -C /tmp
+      - run:
+          name: Analyze C#
+          command: |
+            /tmp/codeql/codeql database create /tmp/db --language=csharp --build-mode=none --source-root=.
+            mkdir -p /tmp/results
+            /tmp/codeql/codeql database analyze /tmp/db csharp-security-extended.qls --format=sarif-latest --output=/tmp/results/codeql.sarif
+            jq -r '.runs[].results[] | "\(.ruleId) \(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine) \(.message.text)"' /tmp/results/codeql.sarif | tee /tmp/results/findings.txt
+            test ! -s /tmp/results/findings.txt
+      - store_artifacts:
+          path: /tmp/results
 workflows:
   verify:
     jobs:
+      - codeql:
+          filters:
+            tags:
+              only: /^v[0-9]+\.[0-9]+\.[0-9]+$/
       - windows:
           filters:
             tags:
