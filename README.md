@@ -62,6 +62,8 @@
 
 **필요한 것:** Windows 10 또는 11, .NET Framework 4.8 이상
 
+**Mac·Linux 버전**은 기획 중이며, 요청이 많으면 만듭니다. 원하시면 [요청 이슈](https://github.com/mokasdev/boltagu/issues/3)에 남겨 주세요.
+
 1. [최신 릴리스](https://github.com/mokasdev/boltagu/releases/latest)에서 `Boltagu-Windows-<버전>.msi`를 받습니다. [boltagu.com](https://boltagu.com)에서도 받을 수 있습니다.
 2. 받은 폴더에서 PowerShell을 열고 파일의 SHA-256을 확인합니다. 릴리스 페이지에 적힌 값과 같아야 합니다.
 
