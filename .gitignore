@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+TestResults/
+.env*
+.vercel/
+.taste-skill/
+.hallmark/
+dist/
+preview/
+*.zip
+*.pfx
+*.pem
+*.key
+site/updates/

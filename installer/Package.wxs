@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- 사용자 계정에만 설치해서 관리자 권한을 묻지 않는다. UpgradeCode는 버전이 달라도 바꾸지 않는다. -->
+  <Package Name="볼따구" Manufacturer="Moka" Version="$(var.Version)" Scope="perUser"
+           UpgradeCode="6F0B7C2E-58C1-4D0E-9B7A-2D4F3A1C9E55" Language="1042" Codepage="949">
+    <SummaryInformation Codepage="949" />
+    <MajorUpgrade DowngradeErrorMessage="더 새로운 볼따구가 이미 설치되어 있어요." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="Boltagu.ico" SourceFile="..\src\Boltagu.ico" />
+    <Property Id="ARPPRODUCTICON" Value="Boltagu.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://boltagu.com/" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Boltagu" />
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Main">
+      <Component Directory="INSTALLFOLDER" Guid="B1A6A0F4-3C2E-4B8B-8E57-0E5C8D7A2F11">
+        <File Id="AppExe" Source="$(var.Payload)\Boltagu.exe" />
+        <File Source="$(var.Payload)\Boltagu.exe.config" />
+        <File Source="..\LICENSE" />
+        <RegistryValue Root="HKCU" Key="Software\Moka\Boltagu" Name="app" Type="integer" Value="1" KeyPath="yes" />
+        <RemoveFolder Id="RemoveInstall" On="uninstall" />
+        <RemoveFolder Id="RemovePrograms" Directory="ProgramsFolder" On="uninstall" />
+      </Component>
+      <Component Directory="ProgramMenuFolder" Guid="0C7A9D35-7B0E-4F5B-9A53-64B2E2C1A7D4">
+        <Shortcut Id="StartMenu" Name="볼따구" Target="[INSTALLFOLDER]Boltagu.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKCU" Key="Software\Moka\Boltagu" Name="shortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </Feature>
+
+    <CustomAction Id="ForgetStartup" FileRef="AppExe" ExeCommand="--uninstall" Execute="deferred" Impersonate="yes" Return="ignore" />
+    <!-- 직접 더블클릭해 설치한 때만 켠다. 자동 업데이트는 앱이 스스로 다시 켠다. -->
+    <CustomAction Id="Open" FileRef="AppExe" ExeCommand="" Return="asyncNoWait" />
+    <InstallExecuteSequence>
+      <Custom Action="ForgetStartup" Before="RemoveFiles" Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="Open" After="InstallFinalize" Condition="NOT Installed AND UILevel = 5" />
+    </InstallExecuteSequence>
+  </Package>
+</Wix>

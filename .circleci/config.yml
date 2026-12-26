@@ -1,0 +1,30 @@
+version: 2.1
+jobs:
+  windows:
+    machine:
+      image: windows-server-2022-gui:current
+    resource_class: windows.medium
+    shell: powershell.exe
+    steps:
+      - checkout
+      - run:
+          name: Test the Windows app
+          command: dotnet test tests -c Release -nologo --logger "trx;LogFileName=boltagu.trx"
+      - store_artifacts:
+          path: tests/TestResults
+      - run:
+          name: Build the portable release
+          command: |
+            $ErrorActionPreference = 'Stop'
+            dotnet publish src -c Release -o dist --no-build
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            & .\tools\BuildMsi.ps1 -Exe dist\Boltagu.exe
+      - store_artifacts:
+          path: dist
+workflows:
+  verify:
+    jobs:
+      - windows:
+          filters:
+            tags:
+              only: /^v[0-9]+\.[0-9]+\.[0-9]+$/

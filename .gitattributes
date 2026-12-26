@@ -1,0 +1,6 @@
+LICENSE text eol=lf
+*.ps1 text eol=lf
+*.cs text eol=lf
+*.webp binary
+*.ico binary
+*.woff2 binary

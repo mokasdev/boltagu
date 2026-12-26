@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Windows 10과 11에 기본으로 들어 있는 런타임이라 exe 하나만 있으면 실행된다. -->
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Boltagu</AssemblyName>
+    <RootNamespace>Boltagu</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DebugType>none</DebugType>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Boltagu.ico</ApplicationIcon>
+    <Version>0.2.0</Version>
+    <Authors>Moka</Authors>
+    <Copyright>Copyright © 2026 Moka</Copyright>
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/mokasdev/boltagu</RepositoryUrl>
+    <Product>볼따구</Product>
+    <AssemblyTitle>볼따구</AssemblyTitle>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="Accessibility" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.IO.Compression" />
+    <InternalsVisibleTo Include="Boltagu.Tests" />
+  </ItemGroup>
+
+  <!-- 셰이더는 빌드할 때 컴파일해 "<파일 이름>.cso" 리소스로 넣는다. .hlsli가 바뀌면 모두 다시 컴파일한다. -->
+  <ItemGroup>
+    <Shader Include="Art\*.hlsl" Profile="ps_5_0" />
+    <Shader Update="Art\GpuTriangle.hlsl" Profile="vs_4_0" />
+    <ShaderInput Include="Art\**\*.hlsli;..\tools\ShaderCompiler.cs" />
+  </ItemGroup>
+  <UsingTask TaskName="CompileShader" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildProjectDirectory)\..\tools\ShaderCompiler.cs" />
+    </Task>
+  </UsingTask>
+  <Target Name="CompileShaders" BeforeTargets="EmbedShaders"
+          Inputs="@(Shader);@(ShaderInput)" Outputs="$(IntermediateOutputPath)shaders\%(Shader.Filename).cso">
+    <CompileShader Source="@(Shader->'%(FullPath)')" Profile="%(Shader.Profile)" Output="$(IntermediateOutputPath)shaders\%(Shader.Filename).cso" />
+  </Target>
+  <Target Name="EmbedShaders" BeforeTargets="AssignTargetPaths">
+    <ItemGroup>
+      <EmbeddedResource Include="@(Shader->'$(IntermediateOutputPath)shaders\%(Filename).cso')" LogicalName="%(Filename).cso" WithCulture="false" />
+      <FileWrites Include="@(Shader->'$(IntermediateOutputPath)shaders\%(Filename).cso')" />
+    </ItemGroup>
+  </Target>
+</Project>

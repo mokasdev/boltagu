@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko" data-title="Privacy | Boltagu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e0f3ff">
+  <title>개인정보 처리방침 | 볼따구</title>
+  <meta name="description" content="볼따구 앱과 boltagu.com이 무엇을 읽고, 어디에 남기고, 어디로 연결하는지 알려 드려요.">
+  <link rel="canonical" href="https://boltagu.com/privacy.html">
+  <link rel="icon" href="assets/v1/icon.png">
+  <link rel="stylesheet" href="assets/v1/site.css">
+  <link rel="stylesheet" href="assets/v2/pages.css">
+  <script defer src="assets/v2/pages.js"></script>
+</head>
+<body class="inside">
+  <header class="wrap">
+    <a class="brand" href="index.html"><img src="assets/v1/icon.png" width="48" height="48" alt=""><span data-en="Boltagu">볼따구</span></a>
+    <nav><a href="actions.html" data-en="Motions">동작 도감</a><a href="index.html#dress" data-en="Dress up">꾸미기</a><a href="index.html#start" data-en="Get started">사용법</a></nav>
+    <button type="button" id="language" hidden>English</button>
+  </header>
+  <main class="wrap article">
+    <h1 data-en="Privacy">개인정보 처리방침</h1>
+    <p class="lead" data-en="Boltagu has no accounts, ads or analytics. Here is what the app reads, what it keeps and when it connects.">볼따구에는 계정도 광고도 분석 도구도 없어요. 앱이 무엇을 읽고, 무엇을 남기고, 언제 인터넷에 연결하는지 그대로 적었어요.</p>
+    <p class="byline" data-en="Applies to version 0.2.0 and boltagu.com. Effective December 27, 2026. Maker: Moka.">0.2.0 버전과 boltagu.com에 적용돼요. 시행일 2026년 12월 27일. 만든 사람: Moka.</p>
+
+    <section id="pouch">
+      <h2 data-en="Clipboard and the cheek pouch">클립보드와 볼주머니</h2>
+      <p data-en="Clipboard history is on by default. When you copy text, an image or files, the app keeps a copy of the text or image, or the file paths, in memory. It holds 12 items unless you change the limit (3 to 30). Items you clear, and everything when the app quits, are gone. Nothing from the pouch is written to disk or sent anywhere.">클립보드 담기는 처음부터 켜져 있어요. 글, 그림, 파일을 복사하면 글과 그림은 내용을, 파일은 경로를 앱 메모리에 담아 둬요. 기본 12개이고 3개에서 30개까지 바꿀 수 있어요. 비운 항목은 바로 사라지고, 앱을 끄면 모두 사라져요. 볼주머니 내용은 디스크에 적지도, 어디로 보내지도 않아요.</p>
+      <p data-en="Copies that a password manager or Windows marks as excluded from history are skipped. Sensitive content without that mark can still be captured. To stop capture, open Settings from the tray menu and turn off 복사한 것 볼에 담기, then clear the pouch. Anything you drag onto the hamster yourself is stored even with capture off.">비밀번호 관리자나 Windows가 ‘기록에서 빼 달라’고 표시한 복사는 담지 않아요. 표시가 없는 민감한 내용은 담길 수 있어요. 트레이 메뉴의 설정에서 ‘복사한 것 볼에 담기’를 끄고 볼주머니를 비워 주세요. 직접 햄스터 위로 끌어다 놓은 것은 담기를 꺼도 담겨요.</p>
+    </section>
+
+    <section>
+      <h2 data-en="Typing, pointer and sound">타이핑, 마우스, 소리</h2>
+      <p data-en="The app does not hook the keyboard or learn which keys you press. It guesses typing from the time of your last input and the absence of mouse movement. It reads pointer position and buttons so you can pet, drag and call the hamster, and notices pen or touch use so it can stay out of the way.">키보드를 가로채지 않고, 어떤 키를 눌렀는지 알지 못해요. 마지막 입력 시각이 바뀌었는데 마우스가 움직이지 않았으면 타이핑으로 짐작해요. 쓰다듬고 끌고 부를 수 있도록 마우스 위치와 버튼을 보고, 펜이나 터치를 쓰면 비켜 있어요.</p>
+      <p data-en="To hide in full screen or rest while you edit, it checks the foreground program’s file name. Only names you add to the quiet list are saved. For singing it reads the speaker output level. It never records audio or uses the microphone.">전체 화면에서 숨거나 편집 중에 쉬려고 앞에 있는 프로그램의 파일 이름을 확인해요. 저장하는 이름은 직접 ‘조용히 있을 프로그램’에 더한 것뿐이에요. 노래 반응은 스피커 출력 크기만 읽고, 녹음하거나 마이크를 쓰지 않아요.</p>
+    </section>
+
+    <section>
+      <h2 data-en="Files on your computer">컴퓨터에 남는 것</h2>
+      <p data-en="Inside %APPDATA%\Boltagu: settings.json holds your options, looks, position and quiet list. errors.txt holds error types, codes and code locations without error messages, and is capped at about 256 KB. Update files hold a downloaded installer and the version that failed to install, if any. Old installers are removed after a successful update. If you turn on start with Windows, one entry is added to your registry Run key.">%APPDATA%\Boltagu 폴더의 settings.json에는 설정, 꾸미기, 자리, 조용히 있을 프로그램 목록이 저장돼요. errors.txt에는 오류 종류와 코드, 난 위치만 적고 오류 메시지는 적지 않으며 약 256KB를 넘기지 않아요. 업데이트 파일에는 받은 설치 파일과, 설치에 실패한 버전이 있으면 그 번호가 남아요. 설치에 성공하면 받은 파일은 지워요. ‘Windows를 켤 때 함께 시작’을 켜면 레지스트리 시작 목록에 항목 하나가 생겨요.</p>
+    </section>
+
+    <section>
+      <h2 data-en="When it connects">인터넷에 연결할 때</h2>
+      <p data-en="With automatic updates on, the app asks boltagu.com for the latest version at startup, and downloads a newer version from GitHub. Checking from the tray does the same. Like any web request, Vercel and GitHub receive your IP address and request time under their own policies. No clipboard, settings, device ID or usage data is sent. Turn off 자동 업데이트 in Settings to stop startup checks.">자동 업데이트가 켜져 있으면 실행할 때 boltagu.com에서 최신 버전을 확인하고, 새 버전이 있으면 GitHub에서 받아요. 트레이에서 직접 확인할 때도 같아요. 일반 웹 접속처럼 Vercel과 GitHub는 IP 주소와 접속 시각을 각자의 정책에 따라 처리해요. 클립보드, 설정, 기기 식별값, 사용 기록은 보내지 않아요. 설정에서 ‘자동 업데이트’를 끄면 시작할 때 확인하지 않아요.</p>
+      <p class="links"><a href="https://vercel.com/legal/privacy-policy" data-en="Vercel privacy policy">Vercel 개인정보 처리방침</a><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" data-en="GitHub privacy statement">GitHub 개인정보 처리방침</a></p>
+    </section>
+
+    <section>
+      <h2 data-en="This website">이 웹사이트</h2>
+      <p data-en="boltagu.com sets no cookies and runs no analytics. Your language choice stays in your browser’s local storage. The site never reads your clipboard. Vercel, the host, processes ordinary connection logs. Downloads come from GitHub.">boltagu.com은 쿠키를 만들지 않고 분석 도구를 쓰지 않아요. 고른 언어만 브라우저 저장소에 남아요. 웹사이트는 클립보드를 읽지 않아요. 호스팅사인 Vercel이 일반적인 접속 기록을 처리하고, 다운로드는 GitHub에서 받아요.</p>
+    </section>
+
+    <section>
+      <h2 data-en="Remove your data">지우는 방법</h2>
+      <p data-en="Uninstall Boltagu from Windows Settings, Apps. This also removes the start with Windows entry. Then delete %APPDATA%\Boltagu to remove settings.">Windows 설정의 ‘앱’에서 볼따구를 제거하세요. 시작 프로그램 항목도 함께 지워져요. 설정까지 지우려면 %APPDATA%\Boltagu 폴더를 삭제하세요.</p>
+    </section>
+
+    <section>
+      <h2 data-en="Changes and contact">변경과 문의</h2>
+      <p data-en="Changes appear on this page and in the public source history. Ask questions through GitHub Issues without personal data. Report security problems privately from the repository’s Security tab.">바뀐 내용은 이 페이지와 공개 소스 기록에 남겨요. 문의는 개인정보를 빼고 GitHub 이슈에 남겨 주세요. 보안 문제는 저장소의 Security 탭에서 비공개로 알려 주세요.</p>
+      <p class="links"><a href="https://github.com/mokasdev/boltagu/issues">GitHub Issues</a><a href="https://github.com/mokasdev/boltagu/security" data-en="Private security report">비공개 보안 제보</a></p>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="index.html">Boltagu</a><span>© 2026 Moka</span><a href="license.html" data-en="License &amp; credits">라이선스와 저작권</a><a href="https://github.com/mokasdev/boltagu">GitHub</a></footer>
+</body>
+</html>

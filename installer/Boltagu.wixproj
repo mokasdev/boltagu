@@ -1,0 +1,9 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <!-- 6 이상은 유지보수 수수료 약관이 붙어서 5.0.2에 고정한다. -->
+  <PropertyGroup>
+    <OutputName>Boltagu-Windows-$(Version)</OutputName>
+    <DefineConstants>Version=$(Version);Payload=$(Payload)</DefineConstants>
+    <SuppressSpecificWarnings>1076</SuppressSpecificWarnings>
+    <SuppressIces>ICE91</SuppressIces>
+  </PropertyGroup>
+</Project>
