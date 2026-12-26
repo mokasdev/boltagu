@@ -62,6 +62,8 @@ The app's interface is in Korean only.
 
 **Requires** Windows 10 or 11 and .NET Framework 4.8 or newer.
 
+**Mac and Linux** versions are under consideration and will be made if enough people ask. If you want one, please say so on the [request issue](https://github.com/mokasdev/boltagu/issues/3).
+
 1. Download `Boltagu-Windows-<version>.msi` from the [latest release](https://github.com/mokasdev/boltagu/releases/latest) or from [boltagu.com](https://boltagu.com).
 2. Open PowerShell in the download folder and check the file's SHA-256. It must match the value on the release page.
 
