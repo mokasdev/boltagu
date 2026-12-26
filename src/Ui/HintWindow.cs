@@ -23,17 +23,20 @@ namespace Boltagu.Ui
             Closed += (s, e) => rest.Stop();
         }
 
-        /// 처음 켰을 때 한 번만 나오는 인사.
-        public static HintWindow Greeting()
+        /// 처음 켰을 때 한 번만 나오는 인사. 답하기 전에는 담지 않으므로 스스로 닫지 않는다.
+        public static HintWindow Greeting(Action collect)
         {
-            var hint = new HintWindow("안녕하세요, 볼따구예요!", "복사한 것을 볼에 넣어 뒀다가 꺼내 드려요.");
+            var hint = new HintWindow("안녕하세요, 볼따구예요!",
+                "복사한 글, 그림, 파일을 볼에 넣어 뒀다가 꺼내 드릴까요?\n담은 것은 이 PC의 메모리에만 있고, 설정에서 언제든 바꿀 수 있어요.");
             var tips = new StackPanel { Margin = new Thickness(0, 10, 0, 0) };
             tips.Children.Add(Tip("살짝 멈추고", "몸을 누르면 볼주머니가 열려요"));
             tips.Children.Add(Tip("끌면", "다른 자리로 옮겨 가요"));
             tips.Children.Add(Tip("오른쪽 단추", "메뉴가 나와요"));
             hint.body.Children.Add(tips);
-            hint.AddButtons(null);
-            hint.rest.Start();
+            var line = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 12, 0, 0) };
+            line.Children.Add(hint.MakeButton("담지 않을게요", "Flat", null));
+            line.Children.Add(hint.MakeButton("담아 주세요", "Main", collect));
+            hint.body.Children.Add(line);
             return hint;
         }
 

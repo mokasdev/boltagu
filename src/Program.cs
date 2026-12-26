@@ -62,6 +62,8 @@ namespace Boltagu
             };
 
             var firstTime = !File.Exists(Path.Combine(Settings.Folder, "settings.json"));
+            // 처음 켠 사람에게는 인사에서 물어본 뒤에 담는다.
+            if (firstTime) settings.Collect = false;
             using (var pouch = new Pouch(settings))
             using (var senses = new WindowsSenses(settings, pouch))
             {

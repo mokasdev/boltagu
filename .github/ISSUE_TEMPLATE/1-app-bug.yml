@@ -47,7 +47,7 @@ body:
     attributes:
       label: 볼따구 버전 · Boltagu version
       description: Windows 설정의 ‘앱’에서 볼 수 있습니다. 직접 빌드했다면 커밋을 적어 주세요. Shown under Apps in Windows Settings. For your own build, give the commit.
-      placeholder: 0.2.0
+      placeholder: 0.2.1
     validations:
       required: true
   - type: input
