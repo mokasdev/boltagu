@@ -290,7 +290,11 @@ namespace Boltagu.Ui
             {
                 wait.Stop();
                 if (hint != null || pouchWindow != null || menu != null) return;
-                Hint(lost ? HintWindow.LostSettings(OpenSettings) : HintWindow.Greeting());
+                Hint(lost ? HintWindow.LostSettings(OpenSettings) : HintWindow.Greeting(() =>
+                {
+                    settings.Collect = true;
+                    Saver.Save();
+                }));
             };
             wait.Start();
         }

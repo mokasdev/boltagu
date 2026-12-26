@@ -16,7 +16,7 @@ Approval for one item does not cover the others.
 **Needs approval from the person whose computer you are on:**
 
 - Installing, repairing or uninstalling an MSI. Building one is fine; running it is not.
-- Launching `Boltagu.exe`. It starts collecting that person's clipboard at once. See [Running the app](#running-the-app).
+- Launching `Boltagu.exe`. With settings that allow it, it collects that person's clipboard at once. See [Running the app](#running-the-app).
 - Changing the registry, startup apps, Windows settings, installed software, or anything in the real `%APPDATA%\Boltagu`.
 - Posting an issue, comment or pull request in their name. Show them the final text first.
 

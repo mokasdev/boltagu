@@ -91,7 +91,7 @@ Turn off `설정 → 자동 업데이트` (Settings → Automatic updates) to ch
 ## Privacy
 
 > [!IMPORTANT]
-> **Clipboard history is on by default.** Before handling anything sensitive, turn off `설정 → 복사한 것 볼에 담기` (Settings → Keep copied items) and choose `모두 비우기` (Clear all) in the pouch.
+> **On first launch Boltagu asks before keeping anything you copy.** It stays off until you agree. Upgrades from 0.2.0 keep your existing setting. While it is on, before handling anything sensitive, turn off `설정 → 복사한 것 볼에 담기` (Settings → Keep copied items) and choose `모두 비우기` (Clear all) in the pouch.
 
 - **Clipboard:** Copied text, images and file paths stay in the app's memory. They are never written to a file or sent anywhere, and they are gone when the app closes. Copies marked "do not record", as password managers can do, are skipped. Boltagu cannot recognize sensitive copies without that mark.
 - **Keyboard:** The app never receives which keys you press. It compares the time of the last input with mouse activity to guess whether you are typing.

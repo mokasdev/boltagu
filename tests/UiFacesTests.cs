@@ -182,5 +182,30 @@ namespace Boltagu.Tests
                 Assert.Equal(0, artist.Faces.Waiting);
             });
         }
+
+        [Fact]
+        public void 처음_인사에서_담아_달라고_해야만_담는다()
+        {
+            OnUiThread(() =>
+            {
+                var asked = 0;
+                Press(HintWindow.Greeting(() => asked++), "담지 않을게요");
+                Assert.Equal(0, asked);
+                Press(HintWindow.Greeting(() => asked++), "담아 주세요");
+                Assert.Equal(1, asked);
+            });
+        }
+
+        static void Press(HintWindow hint, string name) =>
+            Buttons(hint.Root).Single(b => (string)b.Content == name).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+        static IEnumerable<Button> Buttons(DependencyObject at)
+        {
+            foreach (var child in LogicalTreeHelper.GetChildren(at).OfType<DependencyObject>())
+            {
+                if (child is Button button) yield return button;
+                foreach (var deeper in Buttons(child)) yield return deeper;
+            }
+        }
     }
 }
