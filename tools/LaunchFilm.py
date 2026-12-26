@@ -1,6 +1,6 @@
 """Hero launch loop rendered by the app's own 3D engine, with transparent background.
 
-python tools/LaunchFilm.py <Boltagu.exe> <work dir>
+python tools/LaunchFilm.py <Boltagu.exe> <work dir> <output dir>
 """
 import json, math, subprocess, sys
 from pathlib import Path
@@ -135,7 +135,8 @@ ordered.mkdir(exist_ok=True)
 for n in range(len(states)):
     (frames / f"{(start + n) % len(states):04d}.png").replace(ordered / f"{n:04d}.png")
 
-out = root / "site/assets/v2"
+out = Path(sys.argv[3])
+out.mkdir(parents=True, exist_ok=True)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(ordered / "%04d.png"),
                 "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "36", "-row-mt", "1",
                 "-auto-alt-ref", "0", "-an", str(out / "launch.webm")], check=True)

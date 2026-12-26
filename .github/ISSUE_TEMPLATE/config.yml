@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 보안 문제 비공개 제보 · Report a security problem privately
+    url: https://github.com/mokasdev/boltagu/security/advisories/new
+    about: 보안 문제는 공개 이슈에 올리지 말아 주세요. Please do not report vulnerabilities in public issues.

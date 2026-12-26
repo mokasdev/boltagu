@@ -1,0 +1,34 @@
+name: 홈페이지 문제 · Website problem
+description: boltagu.com이 깨져 보이거나 내용이 틀렸어요. Something on boltagu.com is broken or wrong.
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 페이지 주소 · Page address
+      placeholder: https://boltagu.com/actions.html
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 무엇이 잘못됐나요? · What is wrong?
+      description: 보이는 모습과 기대한 모습을 적어 주세요. 화면을 붙인다면 개인정보를 가려 주세요. Describe what you see and what you expected. Hide personal data in screenshots.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: 브라우저와 기기 · Browser and device
+      placeholder: Chrome 140, Windows 11 / Safari, iPhone 16
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 확인 · Checks
+      options:
+        - label: 열린 이슈와 닫힌 이슈에서 같은 문제를 찾아봤습니다. I searched open and closed issues.
+          required: true
+        - label: 개인정보를 뺐습니다. I removed personal data.
+          required: true

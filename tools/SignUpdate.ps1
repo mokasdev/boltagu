@@ -15,6 +15,6 @@ try {
     if ($rsa.ToXmlString($false) -cne $verify) { throw 'Update signing key does not match the embedded public key' }
 } finally { $rsa.Dispose(); $key.Dispose() }
 $json = [ordered]@{version=$version;size=$msi.Length;sha256=$sha;signature=[Convert]::ToBase64String($sig)} | ConvertTo-Json -Compress
-$output = Join-Path $root 'site\updates'
+$output = Join-Path $root 'dist\updates'
 [void][IO.Directory]::CreateDirectory($output)
 [IO.File]::WriteAllText((Join-Path $output 'stable.json'), $json, [Text.UTF8Encoding]::new($false))

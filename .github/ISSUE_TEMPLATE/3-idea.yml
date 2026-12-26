@@ -1,0 +1,47 @@
+name: 기능·동작 아이디어 · Feature or motion idea
+description: 볼따구가 이런 걸 하면 좋겠어요. Something new Boltagu could do.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        이미 있는 동작은 [동작 도감](https://boltagu.com/actions.html)에서 볼 수 있습니다.
+        See the [motion guide](https://boltagu.com/actions.html) for motions that already exist.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 종류 · Kind
+      options:
+        - 새로운 동작 · New motion
+        - 기존 동작 바꾸기 · Change to a motion
+        - 기능 · Feature
+        - 꾸미기 · Customization
+        - 접근성·언어 · Accessibility or language
+        - 기타 · Other
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 어떤 아이디어인가요? · What is the idea?
+      description: 동작이라면 언제 시작하고, 어떻게 움직이고, 언제 끝나는지 적어 주세요. For a motion, say what starts it, how it moves and when it ends.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 왜 있으면 좋을까요? · Why would it help?
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: 참고할 그림이나 다른 방법 · References or alternatives
+      description: 직접 만들었거나 공유해도 되는 자료만 올려 주세요. Share only material you made or may share.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 확인 · Checks
+      options:
+        - label: 열린 이슈와 닫힌 이슈에서 비슷한 아이디어를 찾아봤습니다. I searched open and closed issues.
+          required: true

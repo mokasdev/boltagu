@@ -3,7 +3,7 @@ from sys import argv
 from PIL import Image
 
 frames = Path(argv[1])
-out = Path(__file__).resolve().parents[1] / "site/assets/v2/motions"
+out = Path(argv[2])
 out.mkdir(exist_ok=True, parents=True)
 wheel = {"Wheel", "HopOn", "HopOff", "Tumble"}
 names = [first.stem[:-2] for first in frames.glob("*-0.png")]
